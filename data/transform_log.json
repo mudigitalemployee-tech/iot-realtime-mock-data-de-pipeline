@@ -1,0 +1,34 @@
+[
+  {
+    "step": "null_flag_timestamp",
+    "layer": "silver",
+    "action": "Add null flag for timestamp",
+    "rows_in": 1000,
+    "rows_out": 1000,
+    "notes": "Added timestamp_is_null indicator column"
+  },
+  {
+    "step": "null_fill_mean_temperature",
+    "layer": "silver",
+    "action": "Fill nulls with mean in temperature",
+    "rows_in": 1000,
+    "rows_out": 1000,
+    "notes": "Null values in temperature filled with column mean"
+  },
+  {
+    "step": "null_ffill_bfill_humidity",
+    "layer": "silver",
+    "action": "Fill then drop nulls in key column humidity",
+    "rows_in": 1000,
+    "rows_out": 1000,
+    "notes": "Key column 'humidity': forward/backward filled 1 null(s). Rows dropped only when fill was not possible."
+  },
+  {
+    "step": "dedup_silver",
+    "layer": "silver",
+    "action": "Remove duplicate rows",
+    "rows_in": 1000,
+    "rows_out": 999,
+    "notes": "Removed 1 duplicate rows in Silver layer"
+  }
+]
